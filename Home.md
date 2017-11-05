@@ -1,4 +1,4 @@
-These primary features are all you need to know to start scheduling background tasks.
+Thank you for your interest in this package. Here are the three primary features you need to get familiar with to start scheduling background tasks. The rest will take care of itself.
 
 ## Jobs.register
 
