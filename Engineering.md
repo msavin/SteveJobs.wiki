@@ -1,6 +1,3 @@
-# Steve Jobs Package - Documentation (Draft)
-
-
 ## Fibers-based Timing
 
 This package uses `Meteor.setInterval` and `Meteor.setTimer`. While the idea of timeouts on a server may not sound like a good idea - it may actually be the right approach because the Meteor's timing functions are automatically bound with-in a fiber. 
