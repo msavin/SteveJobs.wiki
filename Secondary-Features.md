@@ -1,5 +1,3 @@
-# Secondary Features
-
 For edge cases where the simple API does not cut it, Steve Jobs provides more advanced options. 
 
 ## Jobs.execute
