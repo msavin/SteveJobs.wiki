@@ -58,6 +58,18 @@ Cancel a job if it has not run yet. It will still remain in the collection for h
 Jobs.cancel(jobId);
 ```
 
+## Jobs.reschedule
+
+Allows you to reschedule a job for a future date, as if you were creating a new job.
+
+```javascript
+Jobs.reschedule(jobId, {
+	in: {
+		days: 30
+	}
+})
+```
+
 ## Jobs.clear
 
 Clear the MongoDB collection for specific documents. 
