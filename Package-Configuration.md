@@ -14,7 +14,7 @@ Jobs.configure({
 The values you see in the configure object are default values.
 
 ### Properties
-`autoStart` tells the queue to start automatically. 
-`timer` tells the package how often to poll the database for new jobs
-`startupDelay` tells the package how soon the package should run after the server starts up
-`activityDelay` tells the package how long the queue can go inactive before another server takes it over
+- `autoStart` tells the queue to start automatically. 
+- `timer` tells the package how often to poll the database for new jobs
+- `startupDelay` tells the package how soon the package should run after the server starts up
+- `activityDelay` tells the package how long the queue can go inactive before another server takes it over
