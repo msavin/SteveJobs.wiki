@@ -1,6 +1,6 @@
 For edge cases where the simple API does not cut it, Steve Jobs provides more advanced options. 
 
-# Jobs.config()
+## Jobs.config
 
 Steve Jobs comes pre-configured. However, you can tweak that configuration:
 
