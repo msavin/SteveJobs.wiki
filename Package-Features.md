@@ -1,5 +1,26 @@
 For edge cases where the simple API does not cut it, Steve Jobs provides more advanced options. 
 
+# Jobs.config()
+
+Steve Jobs comes pre-configured. However, you can tweak that configuration:
+
+```javascript
+Jobs.configure({
+    autoStart: true,              
+    timer: 5 * 1000,              
+    startupDelay: 5 * 1000        
+    activityDelay: 5 * 60 * 1000, 
+})
+```
+
+The values you see in the configure object are default values.
+
+### Properties
+- `autoStart` tells the queue to start automatically. 
+- `timer` tells the package how often to poll the database for new jobs
+- `startupDelay` tells the package how soon the package should run after the server starts up
+- `activityDelay` tells the package how long the queue can go inactive before another server takes it over
+
 ## Jobs.execute
 
 Run a function ahead of time by passing in the job document or job _id. You also have the option of providing a callback to run after the job is complete.
