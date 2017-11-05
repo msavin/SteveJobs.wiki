@@ -60,11 +60,19 @@ Jobs.cancel(jobId);
 
 ## Jobs.clear
 
-Jobs that have succeeded or are canceled can be cleared with `Jobs.clear`. The function will automatically clear dormant documents, which are those which have succeeded or have been canceled. However, the function also accepts two arguments. If you can pass in one `true` argument, it will remove failed jobs, and if you pass in `true, true`, it will remove all the jobs.
+Clear the MongoDB collection for specific documents. 
 
 ```javascript
-Jobs.clear()
+Jobs.clear(code, queueName)
 ```
+
+The following inputs are allowed for `code`. The default is `1`.
+ - `1` will remove all jobs that are "cancelled"
+ - `2` will remove all jobs that are "successful" or "cancelled"
+ - `3` will remove all jobs that are "successful", "cancelled" or "failed"
+ - `4` will remove all jobs that are "successful", "cancelled", "failed" or "pending"
+
+The job name can be passed as a second argument. If it is passed, the queue will only remove jobs from that queue.
 
 ## Jobs.collection
 
