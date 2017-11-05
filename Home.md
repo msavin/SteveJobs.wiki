@@ -49,6 +49,7 @@ Jobs.run("sendReminderEmail", "john@smith.com", "The future is here!", {
 
 All the inputs for the configuration package are optional. The current time is used to schedule the job's due date if no other date information is specified. 
 
+### Configuration Options
 - **`in`**
   - The `in` parameter will schedule the job at a later time, using the current time and your inputs to calculate the due time.
 - **`on`**
