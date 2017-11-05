@@ -39,7 +39,7 @@ Jobs.cancel(jobId);
 
 ## Jobs.clear
 
-Clear completed and/or canceled jobs
+Jobs that have succeeded or are canceled can be cleared with `Jobs.clear`. The function will automatically clear dormant documents, which are those which have succeeded or have been canceled. However, the function also accepts two arguments. If you can pass in one `true` argument, it will remove failed jobs, and if you pass in `true, true`, it will remove all the jobs.
 
 ```javascript
 Jobs.clear()
