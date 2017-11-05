@@ -1,1 +1,1 @@
-Brought to you by <a href="https://www.meteorcandy.com">Meteor Candy</a>
+Brought to you by <a href="https://www.meteorcandy.com/?ref=sjwiki">Meteor Candy</a>
