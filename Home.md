@@ -51,7 +51,7 @@ All the inputs for the configuration package are optional. The current time is u
 
 - **`in`**
   - The `in` parameter will schedule the job at a later time, using the current time and your inputs to calculate the due time.
-- **`on**
+- **`on`**
   - The `on` parameter override the current time with your inputs.
 - **`in` and `on`**
   - The supported fields for in and on can be used in singular and/or plural versions:
