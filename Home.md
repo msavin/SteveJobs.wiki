@@ -77,5 +77,5 @@ All the inputs for the configuration package are optional. The current time is u
   - The default priority for each job is 0
   - If you set it to a positive integer, it will run ahead of other jobs.
   - If you set it to a negative integer, it will only run after all the zero or positive jobs have completed.
-- **date**
+- **`date`**
   - Provide your own date. This stacks with the `in` and `on` operator, and will be applied before they run.
