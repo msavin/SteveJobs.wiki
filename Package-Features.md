@@ -7,9 +7,9 @@ Steve Jobs comes pre-configured. However, you can tweak that configuration:
 ```javascript
 Jobs.configure({
     autoStart: true,              
-    timer: 5 * 1000,              
+    interval: 5 * 1000,              
     startupDelay: 5 * 1000        
-    activityDelay: 5 * 60 * 1000, 
+    maxWait: 5 * 60 * 1000, 
 })
 ```
 
@@ -17,9 +17,9 @@ The values you see in the configure object are default values.
 
 ### Properties
 - `autoStart` tells the queue to start automatically. 
-- `timer` tells the package how often to poll the database for new jobs
+- `interval` tells the package how often to poll the database for new jobs
 - `startupDelay` tells the package how soon the package should run after the server starts up
-- `activityDelay` tells the package how long the queue can go inactive before another server takes it over
+- `maxWait` tells the package how long the queue can go inactive before another server takes it over
 
 ## Jobs.execute
 
@@ -44,7 +44,7 @@ Jobs.start();
 
 ## Jobs.get
 
-Get information about a pending job
+Get information about a pending job;
 
 ```javascript
 Jobs.get(jobId);
@@ -75,24 +75,20 @@ Jobs.reschedule(jobId, {
 Clear the MongoDB collection for specific documents. 
 
 ```javascript
-Jobs.clear(code, queueName)
+Jobs.clear(state, name)
 ```
 
-The following inputs are allowed for `code`. The default is `1`.
- - `1` will remove all jobs that are "cancelled"
- - `2` will remove all jobs that are "successful" or "cancelled"
- - `3` will remove all jobs that are "successful", "cancelled" or "failed"
- - `4` will remove all jobs that are "successful", "cancelled", "failed" or "pending"
+The state argument allows you to specify which job states should be removed. If you leave it empty, the function will assume `success` and `cancelled`. You can specify `success`, `cancelled`, `failure`, and/oray `pending` as a string or array.
 
-The job name can be passed as a second argument. If it is passed, the queue will only remove jobs from that queue.
+The name argument allows you to specify which queues in specific should be targeted. You can specify the name of the queues you would like to target with a string or array.
 
 ## Jobs.collection
 
 Access the Jobs collection like any MongoDB collection
 
 ```javascript
-Jobs.collection.find();
-Jobs.collection.find().fetch();
-Jobs.collection.findOne({...});
+JobsInternal.Utilities.collection
+JobsInternal.Utilities.collection.find().fetch();
+JobsInternal.Utilities.collection.findOne({...});
 // etc
 ```
