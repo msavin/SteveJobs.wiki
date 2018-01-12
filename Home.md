@@ -35,6 +35,8 @@ Each function is binded with a set of operators to give you maximum control over
  - `this.failure(result)` - tell the queue the job failed, and attach an optional result
  - `this.reschedule(config)` - tell the queue to schedule the job for a future date
 
+Each job must be resolved with success, failure, or reschedule, otherwise it will loop infinitely. After your mark your job, its probably a good idea to put a return statement somewhere.
+
 ## Jobs.run
 
 This function allows you to run a background job like you would run a Method. 
