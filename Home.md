@@ -2,26 +2,38 @@ Thank you for your interest in this package. Here are the three primary features
 
 ## Jobs.register
 
-This function allows you to define your background jobs. Whenever a job is called to run, it will run the function that you describe. If you have a job scheduled, but the job code changes, the scheduled job will run with the latest code.
+This function allows you to define your background jobs. Whenever a job is called to run, it will run the function that you describe. If you have a job scheduled at a future date, but the job code changes before that, the scheduled job will run with the latest code.
 
 ```javascript
 Jobs.register({
-    sendReminderEmail: function (to, content) {
-        Email.send({
+    "sendReminder": function (to, message) {
+        var self = this;
+
+        var call = HTTP.put("http://www.mocky.io/v2/5a58d79c2d00006a29d2e66a/?mocky-delay=2000ms", {
             to: to,
-            from: "no-reply@jobs.com",
-            subject: "Your Reminder",
-            content: content,
+            message: message
         })
-    },
-    insertRecord: function (data) {
-        Collection.insert({
-            date: new Date(),
-            data: data
-        });
+
+        if (call.statusCode === 200) {
+            self.success(call);
+            return;
+        } else {
+            self.failure(call);
+            return;
+        }
+
+        var cantTouchThis = "$99999999999"
     }
 });
 ```
+
+Each function is binded with a set of operators to give you maximum control over how your job runs: 
+ - `this.doc()` - access job document
+ - `this.set(key, value)` - set a persistent key/value pair
+ - `this.get(key)` - get a persistent value from key
+ - `this.success(result)` - tell the queue the job is completed, and attach an optional result
+ - `this.failure(result)` - tell the queue the job failed, and attach an optional result
+ - `this.reschedule(config)` - tell the queue to schedule the job for a future date
 
 ## Jobs.run
 
@@ -63,7 +75,5 @@ All the inputs for the configuration package are optional. The current time is u
   - The default priority for each job is 0
   - If you set it to a positive integer, it will run ahead of other jobs.
   - If you set it to a negative integer, it will only run after all the zero or positive jobs have completed.
-
-## Jobs.repeat
-
-Coming soon
+- **date**
+  - Provide your own date. This stacks with the `in` and `on` operator, and will be applied before they run.
