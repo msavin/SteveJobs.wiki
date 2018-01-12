@@ -46,8 +46,8 @@ Jobs.configure({
 
 Jobs can have four different states:
  - `pending`
- - `failed`
- - `succeeded`
+ - `failure`
+ - `success`
  - `canceled`
 
 Jobs that have failed will be re-tried whenever the a server becomes active (never give up!). It will attempt to run them one at a time until it goes through all of them. That way, if you deploy a fix it will be tried automatically.
